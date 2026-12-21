@@ -1,0 +1,5 @@
+2026-12-20 08:12:04 INFO AuthService login success email=aarav.sharma@example.in ip=192.168.1.15
+2026-12-20 08:14:19 WARN PaymentAPI retry failed phone=9845012345 pan=ABCDE1234F
+ERROR Database connection string exposed: postgres://admin:SuperSecretPass99!@10.0.0.4:5432/prod_db
+2026-12-20 08:19:55 INFO SupportTicket exported user_aadhaar=234567890123 by agent_id=42
+2026-12-20 08:22:10 DEBUG Loaded key AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY

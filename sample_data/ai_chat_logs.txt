@@ -1,0 +1,3 @@
+[2026-12-20 11:02:11] USER_PROMPT: Hi, my PAN is ABCDE1234F and phone is 9845012345, can you check my KYC status?
+[2026-12-20 11:02:13] AI_RESPONSE: Sure! I found the account linked to aarav.sharma@example.in and Aadhaar 2345 6789 0123.
+[2026-12-20 11:05:40] USER_PROMPT: Reset my password for diya.nair@testmail.com, my temp token is sk-live-9876543210abcdef123456.

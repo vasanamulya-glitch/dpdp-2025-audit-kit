@@ -1,0 +1,13 @@
+{
+  "service": "customer_onboarding_v2",
+  "retention_days": null,
+  "records": [
+    {
+      "customer": "Meera Iyer",
+      "contact": "meera.iyer@sample.in",
+      "mobile": "7019887766",
+      "kyc_pan": "FGHIJ4321Z",
+      "notes": "Uploaded Aadhaar 3344 5566 7788 via unencrypted link"
+    }
+  ]
+}
