@@ -1,0 +1,361 @@
+{
+  "metadata": {
+    "tool": "dpdp-2025-audit-kit",
+    "generated_at_utc": "2026-12-29T06:43:46Z",
+    "target": "sample_data"
+  },
+  "summary": {
+    "overall_risk_rating": "CRITICAL",
+    "files_scanned": 4,
+    "total_findings": 32,
+    "pii_findings_count": 26,
+    "safeguard_findings_count": 6,
+    "ai_exposure_findings": 6,
+    "severity_counts": {
+      "CRITICAL": 2,
+      "HIGH": 11,
+      "MEDIUM": 19,
+      "LOW": 0
+    }
+  },
+  "pii_scan": {
+    "target": "sample_data",
+    "files_scanned": 4,
+    "total_findings": 26,
+    "ai_exposure_findings": 6,
+    "counts_by_type": {
+      "pan": 6,
+      "indian_phone": 7,
+      "aadhaar_like": 6,
+      "email": 7
+    },
+    "findings": [
+      {
+        "file": "ai_chat_logs.txt",
+        "line_number": 1,
+        "pii_type": "pan",
+        "severity": "CRITICAL",
+        "masked_value": "AB*****34F",
+        "ai_exposure": true,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Strip or tokenize PII before LLM ingestion/logging."
+      },
+      {
+        "file": "ai_chat_logs.txt",
+        "line_number": 1,
+        "pii_type": "indian_phone",
+        "severity": "MEDIUM",
+        "masked_value": "******2345",
+        "ai_exposure": true,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Strip or tokenize PII before LLM ingestion/logging."
+      },
+      {
+        "file": "ai_chat_logs.txt",
+        "line_number": 2,
+        "pii_type": "aadhaar_like",
+        "severity": "CRITICAL",
+        "masked_value": "[REDACTED-GOV-ID]",
+        "ai_exposure": true,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Strip or tokenize PII before LLM ingestion/logging."
+      },
+      {
+        "file": "ai_chat_logs.txt",
+        "line_number": 2,
+        "pii_type": "email",
+        "severity": "MEDIUM",
+        "masked_value": "a***@example.in",
+        "ai_exposure": true,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Strip or tokenize PII before LLM ingestion/logging."
+      },
+      {
+        "file": "ai_chat_logs.txt",
+        "line_number": 3,
+        "pii_type": "indian_phone",
+        "severity": "MEDIUM",
+        "masked_value": "******3210",
+        "ai_exposure": true,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Strip or tokenize PII before LLM ingestion/logging."
+      },
+      {
+        "file": "ai_chat_logs.txt",
+        "line_number": 3,
+        "pii_type": "email",
+        "severity": "MEDIUM",
+        "masked_value": "d***@testmail.com",
+        "ai_exposure": true,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Strip or tokenize PII before LLM ingestion/logging."
+      },
+      {
+        "file": "app.log",
+        "line_number": 1,
+        "pii_type": "email",
+        "severity": "MEDIUM",
+        "masked_value": "a***@example.in",
+        "ai_exposure": false,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Apply encryption, obfuscation, or masking at rest."
+      },
+      {
+        "file": "app.log",
+        "line_number": 2,
+        "pii_type": "pan",
+        "severity": "HIGH",
+        "masked_value": "AB*****34F",
+        "ai_exposure": false,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Apply encryption, obfuscation, or masking at rest."
+      },
+      {
+        "file": "app.log",
+        "line_number": 2,
+        "pii_type": "indian_phone",
+        "severity": "MEDIUM",
+        "masked_value": "******2345",
+        "ai_exposure": false,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Apply encryption, obfuscation, or masking at rest."
+      },
+      {
+        "file": "app.log",
+        "line_number": 4,
+        "pii_type": "aadhaar_like",
+        "severity": "HIGH",
+        "masked_value": "[REDACTED-GOV-ID]",
+        "ai_exposure": false,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Apply encryption, obfuscation, or masking at rest."
+      },
+      {
+        "file": "records.json",
+        "line_number": 7,
+        "pii_type": "email",
+        "severity": "MEDIUM",
+        "masked_value": "m***@sample.in",
+        "ai_exposure": false,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Apply encryption, obfuscation, or masking at rest."
+      },
+      {
+        "file": "records.json",
+        "line_number": 8,
+        "pii_type": "indian_phone",
+        "severity": "MEDIUM",
+        "masked_value": "******7766",
+        "ai_exposure": false,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Apply encryption, obfuscation, or masking at rest."
+      },
+      {
+        "file": "records.json",
+        "line_number": 9,
+        "pii_type": "pan",
+        "severity": "HIGH",
+        "masked_value": "FG*****21Z",
+        "ai_exposure": false,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Apply encryption, obfuscation, or masking at rest."
+      },
+      {
+        "file": "records.json",
+        "line_number": 10,
+        "pii_type": "aadhaar_like",
+        "severity": "HIGH",
+        "masked_value": "[REDACTED-GOV-ID]",
+        "ai_exposure": false,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Apply encryption, obfuscation, or masking at rest."
+      },
+      {
+        "file": "users.csv",
+        "line_number": 2,
+        "pii_type": "aadhaar_like",
+        "severity": "HIGH",
+        "masked_value": "[REDACTED-GOV-ID]",
+        "ai_exposure": false,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Apply encryption, obfuscation, or masking at rest."
+      },
+      {
+        "file": "users.csv",
+        "line_number": 2,
+        "pii_type": "pan",
+        "severity": "HIGH",
+        "masked_value": "AB*****34F",
+        "ai_exposure": false,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Apply encryption, obfuscation, or masking at rest."
+      },
+      {
+        "file": "users.csv",
+        "line_number": 2,
+        "pii_type": "indian_phone",
+        "severity": "MEDIUM",
+        "masked_value": "******2345",
+        "ai_exposure": false,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Apply encryption, obfuscation, or masking at rest."
+      },
+      {
+        "file": "users.csv",
+        "line_number": 2,
+        "pii_type": "email",
+        "severity": "MEDIUM",
+        "masked_value": "a***@example.in",
+        "ai_exposure": false,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Apply encryption, obfuscation, or masking at rest."
+      },
+      {
+        "file": "users.csv",
+        "line_number": 3,
+        "pii_type": "aadhaar_like",
+        "severity": "HIGH",
+        "masked_value": "[REDACTED-GOV-ID]",
+        "ai_exposure": false,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Apply encryption, obfuscation, or masking at rest."
+      },
+      {
+        "file": "users.csv",
+        "line_number": 3,
+        "pii_type": "pan",
+        "severity": "HIGH",
+        "masked_value": "PQ*****78K",
+        "ai_exposure": false,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Apply encryption, obfuscation, or masking at rest."
+      },
+      {
+        "file": "users.csv",
+        "line_number": 3,
+        "pii_type": "indian_phone",
+        "severity": "MEDIUM",
+        "masked_value": "******2233",
+        "ai_exposure": false,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Apply encryption, obfuscation, or masking at rest."
+      },
+      {
+        "file": "users.csv",
+        "line_number": 3,
+        "pii_type": "email",
+        "severity": "MEDIUM",
+        "masked_value": "d***@testmail.com",
+        "ai_exposure": false,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Apply encryption, obfuscation, or masking at rest."
+      },
+      {
+        "file": "users.csv",
+        "line_number": 4,
+        "pii_type": "aadhaar_like",
+        "severity": "HIGH",
+        "masked_value": "[REDACTED-GOV-ID]",
+        "ai_exposure": false,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Apply encryption, obfuscation, or masking at rest."
+      },
+      {
+        "file": "users.csv",
+        "line_number": 4,
+        "pii_type": "pan",
+        "severity": "HIGH",
+        "masked_value": "LM*****12Q",
+        "ai_exposure": false,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Apply encryption, obfuscation, or masking at rest."
+      },
+      {
+        "file": "users.csv",
+        "line_number": 4,
+        "pii_type": "indian_phone",
+        "severity": "MEDIUM",
+        "masked_value": "******6789",
+        "ai_exposure": false,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Apply encryption, obfuscation, or masking at rest."
+      },
+      {
+        "file": "users.csv",
+        "line_number": 4,
+        "pii_type": "email",
+        "severity": "MEDIUM",
+        "masked_value": "r***@corp.co.in",
+        "ai_exposure": false,
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(a)",
+        "remediation": "Apply encryption, obfuscation, or masking at rest."
+      }
+    ]
+  },
+  "safeguard_checks": {
+    "target": "sample_data",
+    "files_checked": 4,
+    "total_findings": 6,
+    "counts_by_check": {
+      "hardcoded_secret": 1,
+      "weak_permissions": 4,
+      "missing_timestamps": 1
+    },
+    "findings": [
+      {
+        "file": "ai_chat_logs.txt",
+        "line_number": 3,
+        "check_type": "hardcoded_secret",
+        "severity": "HIGH",
+        "detail": "Detected api_secret_key (sk***56)",
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(b)",
+        "remediation": "Rotate the exposed credential and load it from environment variables or a secrets manager."
+      },
+      {
+        "file": "ai_chat_logs.txt",
+        "line_number": null,
+        "check_type": "weak_permissions",
+        "severity": "MEDIUM",
+        "detail": "File is world-readable (mode 644).",
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(b)",
+        "remediation": "Limit read access to owner only: chmod 600 ai_chat_logs.txt"
+      },
+      {
+        "file": "app.log",
+        "line_number": 3,
+        "check_type": "missing_timestamps",
+        "severity": "MEDIUM",
+        "detail": "1 log line(s) missing date/timestamp (e.g., lines 3).",
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(c)",
+        "remediation": "Enforce UTC ISO-8601 timestamps on all application and AI logs and retain for at least 1 year."
+      },
+      {
+        "file": "app.log",
+        "line_number": null,
+        "check_type": "weak_permissions",
+        "severity": "MEDIUM",
+        "detail": "File is world-readable (mode 644).",
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(b)",
+        "remediation": "Limit read access to owner only: chmod 600 app.log"
+      },
+      {
+        "file": "records.json",
+        "line_number": null,
+        "check_type": "weak_permissions",
+        "severity": "MEDIUM",
+        "detail": "File is world-readable (mode 644).",
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(b)",
+        "remediation": "Limit read access to owner only: chmod 600 records.json"
+      },
+      {
+        "file": "users.csv",
+        "line_number": null,
+        "check_type": "weak_permissions",
+        "severity": "MEDIUM",
+        "detail": "File is world-readable (mode 644).",
+        "dpdp_reference": "DPDP Act s.8(5) / Rules 2025 Rule 6(1)(b)",
+        "remediation": "Limit read access to owner only: chmod 600 users.csv"
+      }
+    ]
+  }
+}
