@@ -1,10 +1,90 @@
-# India DPDP Rules 2025 & AI-Privacy Audit Kit
+# DPDP Rules 2025 & AI-Privacy CLI Audit Kit
 
-Automated technical audit toolkit designed to help Indian startups and engineering teams identify personal data exposure and technical safeguard gaps ahead of the **May 13, 2027** enforcement deadline under the **Digital Personal Data Protection (DPDP) Act, 2023 & DPDP Rules, 2025**.
+A lightweight, zero-dependency Python CLI tool that audits local datasets, application logs, and AI/LLM chat logs against key technical obligations under **India's Digital Personal Data Protection (DPDP) Act, 2023** and the **DPDP Rules, 2025**.
 
-## Planned Capabilities
-- **Indian PII Discovery Engine (`src/pii_scanner.py`):** Scans CSV, JSON, application logs, and AI chatbot transcripts for emails, Indian mobile numbers, PAN, and Aadhaar-like identifiers.
-- **Technical Safeguard Checks (`src/safeguards.py`):** Flags exposed secrets, missing audit-log timestamps, and overly permissive file permissions mapped to **Section 8(5) & Rule 6**.
-- **Compliance & Incident Templates (`docs/`):** Developer checklists for **Rule 4** (Notice & Consent) and **Rule 7** (72-Hour Data Protection Board breach intimation).
+Built to demonstrate practical **Privacy Engineering**, **AI Governance**, and **GRC-to-Code** automation using synthetic test data.
 
-> **Disclaimer:** All files in `sample_data/` are 100% synthetic dummy data created strictly for testing.
+---
+
+## Key Capabilities
+
+1. **Unmasked Indian PII Detection (`src/pii_scanner.py`)**
+   - Scans `.csv`, `.json`, `.log`, `.txt`, `.env`, `.yaml`, and `.yml` files for unmasked emails, Indian phone numbers, PAN formats, and 12-digit national ID patterns.
+   - Automatically **masks every finding** before output so audit reports never leak raw personal data.
+   - Detects **AI/LLM log exposure** (files matching `ai`, `chat`, `prompt`, `llm`, `gpt`, `model`) and escalates high-risk exposures to `CRITICAL`.
+   - Mapped to **DPDP Act Section 8(5)** & **DPDP Rules 2025, Rule 6(1)(a)**.
+
+2. **Reasonable Security Safeguards Checker (`src/safeguards.py`)**
+   - **Hardcoded secrets:** Flags exposed API keys, private key headers, and plain-text credentials (masked in output).
+   - **Audit log hygiene:** Flags log entries missing date/timestamps (**Rule 6(1)(c)**).
+   - **POSIX file permissions:** Flags world-readable (`644`) or world-writable files with exact `chmod 600` remediation commands (**Rule 6(1)(b)**).
+
+3. **Unified Audit Reporting (`src/audit.py`)**
+   - Runs both engines in one command, computes an overall risk rating, and exports both **JSON** (`dpdp_audit_report.json`) and recruiter-readable **Markdown** (`dpdp_audit_report.md`) reports.
+
+4. **Compliance Playbooks (`docs/`)**
+   - [Consent Notice & Consent Manager Checklist](docs/consent_notice_checklist.md) (**Rule 3 & Rule 4**)
+   - [72-Hour Personal Data Breach Triage Runbook](docs/breach_triage_72hr_checklist.md) (**Rule 7 & CERT-In 6-hr check**)
+
+---
+
+## Project Structure
+
+```text
+dpdp-2025-audit-kit/
+├── src/
+│   ├── pii_scanner.py        # Indian PII detection, masking & AI-log flagging
+│   ├── safeguards.py         # Secrets, log timestamps & file permission checks
+│   └── audit.py              # CLI entry point + JSON/Markdown report generator
+├── sample_data/              # Synthetic test files (no real personal data)
+│   ├── users.csv
+│   ├── app.log
+│   ├── records.json
+│   └── ai_chat_logs.txt
+├── docs/
+│   ├── consent_notice_checklist.md
+│   └── breach_triage_72hr_checklist.md
+└── reports/
+    ├── dpdp_audit_report.json
+    └── dpdp_audit_report.md
+```
+
+---
+
+## Quickstart
+
+Requires **Python 3.10+** (standard library only — no `pip install` needed).
+
+```bash
+# Clone the repository
+git clone [https://github.com/vasanamulya-glitch/dpdp-2025-audit-kit.git](https://github.com/vasanamulya-glitch/dpdp-2025-audit-kit.git)
+cd dpdp-2025-audit-kit
+
+# Run the full DPDP audit on synthetic sample data
+python3 src/audit.py sample_data
+
+# Optional: run individual modules standalone
+python3 src/pii_scanner.py sample_data
+python3 src/safeguards.py sample_data
+```
+
+### Sample CLI Output
+
+```text
+=== DPDP 2025 Audit Complete ===
+Target:        sample_data
+Files Scanned: 4
+Overall Risk:  CRITICAL
+Findings:      32 total (CRITICAL: 2, HIGH: 11, MEDIUM: 19)
+AI Exposures:  6
+JSON Report:   reports/dpdp_audit_report.json
+MD Report:     reports/dpdp_audit_report.md
+```
+
+View a full generated report here: [`reports/dpdp_audit_report.md`](reports/dpdp_audit_report.md)
+
+---
+
+## Disclaimer
+
+All files inside `sample_data/` contain **100% synthetic dummy data** created strictly for testing and demonstration. This toolkit is an educational engineering prototype and does not constitute formal legal advice.
