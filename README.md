@@ -88,3 +88,14 @@ View a full generated report here: [`reports/dpdp_audit_report.md`](reports/dpdp
 ## Disclaimer
 
 All files inside `sample_data/` contain **100% synthetic dummy data** created strictly for testing and demonstration. This toolkit is an educational engineering prototype and does not constitute formal legal advice.
+
+Zero-Upload Browser Checkup Tool (`web/index.html`)
+
+A standalone, single-file browser utility for instant local scanning without uploading sensitive files to any server:
+
+- Drag-and-drop or paste `.txt`, `.csv`, `.log`, `.json`, `.env`, `.yaml`, and `.yml` files.
+- Detects and masks Indian PII (emails, phone numbers, PAN, Aadhaar-like IDs) and API keys (`Rule 6(1)(a)` & `Rule 6(1)(b)`).
+- Flags missing log timestamps (`Rule 6(1)(c)`).
+- One-click **Copy redacted**, **Download redacted**, and **Export JSON** report.
+
+Open `web/index.html` directly in any browser—no server or build step required.

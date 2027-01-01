@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DPDP 2025 Privacy Checkup</title>
+  <style>
+    * { box-sizing: border-box; }
+        .drop-zone {
+      display: block;
+      width: 100%;
+      border: 1px dashed #9d988b;
+      background: #fbfaf7;
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 12px;
+      cursor: pointer;
+      border-radius: 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: #4a4842;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f6f4ef;
+      color: #1c1c19;
+      max-width: 760px;
+      margin: 48px auto;
+      padding: 0 24px 64px;
+      line-height: 1.5;
+    }
+    header {
+      border-bottom: 1.5px solid #1c1c19;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: #57554e;
+    }
+    p.lead {
+      font-size: 0.92rem;
+      color: #4a4842;
+      margin: 0 0 14px;
+    }
+    .drop-zone {
+      border: 1px dashed #9d988b;
+      background: #fbfaf7;
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 12px;
+      cursor: pointer;
+      border-radius: 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: #4a4842;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .drop-zone.dragover {
+      border-color: #1c1c19;
+      background: #efece3;
+      color: #1c1c19;
+    }
+    .drop-zone input[type="file"] { display: none; }
+    .file-label {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: #1c1c19;
+    }
+    textarea {
+      width: 100%;
+      height: 180px;
+      background: #ffffff;
+      color: #1c1c19;
+      border: 1px solid #c9c5ba;
+      border-radius: 2px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: #1c1c19;
+    }
+    .actions {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    button {
+      background: #1c1c19;
+      color: #f6f4ef;
+      border: 1px solid #1c1c19;
+      border-radius: 2px;
+      padding: 9px 18px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button:hover { background: #33332d; }
+    button.ghost {
+      background: transparent;
+      color: #1c1c19;
+      border-color: #c9c5ba;
+    }
+    button.ghost:hover { border-color: #1c1c19; }
+    #results { margin-top: 32px; }
+    .summary-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: #4a4842;
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #d8d4ca;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th {
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #6b685f;
+      font-weight: 500;
+      padding: 8px 8px 8px 0;
+      border-bottom: 1px solid #1c1c19;
+    }
+    td {
+      padding: 10px 8px 10px 0;
+      border-bottom: 1px solid #e2dfd5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      vertical-align: top;
+    }
+    .sev-CRITICAL, .sev-HIGH { color: #9b1c1c; font-weight: 600; }
+    .sev-MEDIUM { color: #8a5a00; font-weight: 600; }
+    .clean {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      color: #165b33;
+      border: 1px solid #b7d7c2;
+      background: #edf5ef;
+      padding: 12px 14px;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>DPDP 2025 Checkup</h1>
+    <span class="meta">Local browser scan · no uploads</span>
+  </header>
+
+  <p class="lead">
+    Drop a local file or paste text below to inspect for unmasked PII and exposed API keys before sharing.
+  </p>
+
+  <label class="drop-zone" id="drop-zone">
+    Drop a .txt, .csv, .log, .json, or .env file here — or click to choose
+    <input type="file" id="file-input" accept=".txt,.csv,.log,.json,.env,.yaml,.yml" />
+    <div class="file-label" id="file-label"></div>
+  </label>
+
+  <textarea id="input-text" placeholder="Or paste logs, CSV rows, or a prompt here..."></textarea>
+
+    <div class="actions">
+    <button id="scan-btn">Run check</button>
+    <button id="copy-redacted-btn" class="ghost" type="button" hidden>Copy redacted</button>
+    <button id="download-redacted-btn" class="ghost" type="button" hidden>Download redacted</button>
+    <button id="export-json-btn" class="ghost" type="button" hidden>Export JSON</button>
+    <button id="clear-btn" class="ghost" type="button">Clear</button>
+  </div>
+  <div id="results"></div>
+
+   <script>
+    const PATTERNS = [
+      {
+        type: "email",
+        severity: "MEDIUM",
+        ref: "Rule 6(1)(a)",
+        regex: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g,
+        mask: (m) => {
+          const [user, domain] = m.split("@");
+          return `${user[0]}***@${domain}`;
+        },
+      },
+      {
+        type: "indian_phone",
+        severity: "HIGH",
+        ref: "Rule 6(1)(a)",
+        regex: /(?:\+91[\s-]?)?[6-9]\d{9}\b/g,
+        mask: (m) => `******${m.slice(-4)}`,
+      },
+      {
+        type: "pan_card",
+        severity: "HIGH",
+        ref: "Rule 6(1)(a)",
+        regex: /\b[A-Z]{5}[0-9]{4}[A-Z]\b/g,
+        mask: () => "[REDACTED-PAN]",
+      },
+      {
+        type: "aadhaar_like",
+        severity: "CRITICAL",
+        ref: "Rule 6(1)(a)",
+        regex: /\b[2-9]\d{3}[\s-]?\d{4}[\s-]?\d{4}\b/g,
+        mask: () => "[REDACTED-GOV-ID]",
+      },
+      {
+        type: "api_secret_key",
+        severity: "HIGH",
+        ref: "Rule 6(1)(b)",
+        regex: /\b(?:sk|pk)_(?:live|test)_[A-Za-z0-9]{12,}\b|\bsk-[A-Za-z0-9_-]{16,}\b/g,
+        mask: (m) => `${m.slice(0, 2)}***${m.slice(-2)}`,
+      },
+    ];
+
+    const TIMESTAMP_REGEX =
+      /\b\d{4}-\d{2}-\d{2}[T\s]\d{2}:\d{2}(?::\d{2})?\b|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\b|\b\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2}\b/;
+
+    const dropZone = document.getElementById("drop-zone");
+    const fileInput = document.getElementById("file-input");
+    const fileLabel = document.getElementById("file-label");
+    const inputText = document.getElementById("input-text");
+    const resultsEl = document.getElementById("results");
+    const copyRedactedBtn = document.getElementById("copy-redacted-btn");
+    const downloadRedactedBtn = document.getElementById("download-redacted-btn");
+    const exportJsonBtn = document.getElementById("export-json-btn");
+
+    let lastRedactedText = "";
+    let lastFindings = [];
+    let lastSourceName = "pasted-text.txt";
+
+    function redactText(raw) {
+      let safe = raw;
+      PATTERNS.forEach((rule) => {
+        safe = safe.replace(rule.regex, (match) => rule.mask(match));
+      });
+      return safe;
+    }
+
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function runScan(sourceName = "pasted text") {
+      const text = inputText.value;
+      resultsEl.innerHTML = "";
+      copyRedactedBtn.hidden = true;
+      downloadRedactedBtn.hidden = true;
+      exportJsonBtn.hidden = true;
+      copyRedactedBtn.textContent = "Copy redacted";
+      lastFindings = [];
+      lastSourceName = sourceName === "pasted text" ? "pasted-text.txt" : sourceName;
+
+      if (!text.trim()) {
+        resultsEl.innerHTML = '<p class="lead">Nothing to scan yet.</p>';
+        return;
+      }
+
+      const findings = [];
+      const lines = text.split("\n");
+      const isLogFile = /\.log$/i.test(sourceName);
+      let missingTimestampLines = 0;
+
+      lines.forEach((line, idx) => {
+        if (!line.trim()) return;
+
+        PATTERNS.forEach((rule) => {
+          const matches = line.match(rule.regex);
+          if (!matches) return;
+          matches.forEach((match) => {
+            findings.push({
+              line: idx + 1,
+              type: rule.type,
+              severity: rule.severity,
+              ref: rule.ref,
+              masked: rule.mask(match),
+            });
+          });
+        });
+
+        if (
+          (isLogFile || /\b(INFO|WARN|ERROR|DEBUG|AUTH|LOGIN)\b/i.test(line)) &&
+          !TIMESTAMP_REGEX.test(line)
+        ) {
+          missingTimestampLines += 1;
+          findings.push({
+            line: idx + 1,
+            type: "missing_timestamp",
+            severity: "MEDIUM",
+            ref: "Rule 6(1)(c)",
+            masked: "Add ISO timestamp",
+          });
+        }
+      });
+
+      lastRedactedText = redactText(text);
+      lastFindings = findings;
+
+      copyRedactedBtn.hidden = false;
+      downloadRedactedBtn.hidden = false;
+      if (findings.length > 0) {
+        exportJsonBtn.hidden = false;
+      }
+
+      if (findings.length === 0) {
+        resultsEl.innerHTML = `<div class="clean">No obvious PII, API keys, or missing log timestamps detected in ${sourceName}.</div>`;
+        return;
+      }
+
+      const summary = document.createElement("p");
+      summary.className = "summary-line";
+      const tsNote = missingTimestampLines ? ` · ${missingTimestampLines} missing timestamp(s)` : "";
+      summary.textContent = `${findings.length} finding(s) across ${lines.length} line(s) · ${sourceName}${tsNote}`;
+      resultsEl.appendChild(summary);
+
+      const table = document.createElement("table");
+      table.innerHTML = `
+        <thead>
+          <tr>
+            <th>Line</th>
+            <th>Severity</th>
+            <th>Type</th>
+            <th>Masked value / action</th>
+            <th>Reference</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${findings
+            .map(
+              (f) => `
+            <tr>
+              <td>${f.line}</td>
+              <td class="sev-${f.severity}">${f.severity}</td>
+              <td>${f.type}</td>
+              <td>${f.masked}</td>
+              <td>${f.ref}</td>
+            </tr>
+          `
+            )
+            .join("")}
+        </tbody>
+      `;
+      resultsEl.appendChild(table);
+    }
+
+    function readLocalFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        inputText.value = e.target.result || "";
+        fileLabel.textContent = `Loaded locally: ${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
+        runScan(file.name);
+      };
+      reader.readAsText(file);
+    }
+
+    copyRedactedBtn.addEventListener("click", async () => {
+      if (!lastRedactedText) return;
+      await navigator.clipboard.writeText(lastRedactedText);
+      copyRedactedBtn.textContent = "Copied!";
+      setTimeout(() => (copyRedactedBtn.textContent = "Copy redacted"), 1800);
+    });
+
+    downloadRedactedBtn.addEventListener("click", () => {
+      if (!lastRedactedText) return;
+      triggerDownload(lastRedactedText, `redacted_${lastSourceName}`, "text/plain;charset=utf-8");
+    });
+
+    exportJsonBtn.addEventListener("click", () => {
+      if (lastFindings.length === 0) return;
+      const report = {
+        tool: "dpdp-2025-browser-checkup",
+        scanned_at: new Date().toISOString(),
+        source: lastSourceName,
+        total_findings: lastFindings.length,
+        findings: lastFindings,
+      };
+      triggerDownload(
+        JSON.stringify(report, null, 2),
+        "dpdp_checkup_report.json",
+        "application/json"
+      );
+    });
+
+    fileInput.addEventListener("change", (e) => readLocalFile(e.target.files[0]));
+
+    dropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropZone.classList.add("dragover");
+    });
+    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      readLocalFile(e.dataTransfer.files[0]);
+    });
+
+    document.getElementById("scan-btn").addEventListener("click", () => runScan());
+    document.getElementById("clear-btn").addEventListener("click", () => {
+      inputText.value = "";
+      fileInput.value = "";
+      fileLabel.textContent = "";
+      resultsEl.innerHTML = "";
+      copyRedactedBtn.hidden = true;
+      downloadRedactedBtn.hidden = true;
+      exportJsonBtn.hidden = true;
+      lastRedactedText = "";
+      lastFindings = [];
+    });
+  </script>
+</body>
+</html>
